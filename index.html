@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HolyCrew · A Bíblia em quadrinhos e animação</title>
+<meta name="description" content="Histórias da Bíblia em quadrinhos e animação para ler como um feed. Comece pela Criação, baseada em Gênesis 1–2.">
+<meta name="theme-color" content="#0d0817">
+<meta name="claude:search" content="HolyCrew é um site de histórias bíblicas em quadrinhos e animação, lidas como um feed. A página inicial mostra a capa, um grid de quatro livros e o primeiro livro, Criação (Gênesis 1–2), com páginas em quadrinhos e vídeos em carrossel, curtir e salvar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="HolyCrew · A Bíblia em quadrinhos">
+<meta property="og:description" content="Histórias da Bíblia em quadrinhos e animação. Comece pela Criação.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
+<link rel="preload" as="image" href="assets/img/capa-800.webp" imagesrcset="assets/img/capa-480.webp 480w, assets/img/capa-800.webp 800w, assets/img/capa-1254.webp 1254w" imagesizes="(min-width: 960px) 520px, 100vw">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top" id="top">
+  <div class="top-in">
+    <a class="back" id="back" href="#" aria-label="Voltar aos livros">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </a>
+    <a class="logo" href="#" aria-label="HolyCrew, início"><img src="assets/img/logo.png" width="403" height="141" alt="HolyCrew"></a>
+    <span class="ttl" id="ttl"></span>
+    <nav class="tnav" aria-label="Principal">
+      <a href="#" data-nav="home">Livros</a>
+      <a href="#criacao" data-nav="book">Ler Criação</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <!-- INÍCIO -->
+  <div class="view" id="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-art">
+        <img src="assets/img/capa-800.webp"
+             srcset="assets/img/capa-480.webp 480w, assets/img/capa-800.webp 800w, assets/img/capa-1254.webp 1254w"
+             sizes="(min-width: 960px) 520px, 100vw" width="1254" height="1254" fetchpriority="high"
+             alt="Capa HolyCrew: Moisés abrindo o mar, um rei com um leão, um guerreiro, Davi com a funda, três cruzes e o túmulo vazio">
+      </div>
+      <div class="hero-copy">
+        <p class="caption">Livro 1 já disponível</p>
+        <h1 id="heroTitle">A Bíblia em quadrinhos e animação.</h1>
+        <p class="lead">Páginas ilustradas e vídeos curtos para ler como um feed: deslize, assista e curta suas cenas favoritas.</p>
+        <div class="cta">
+          <a class="btn" href="#criacao">Ler a Criação</a>
+          <a class="btn ghost" href="#livros">Ver todos os livros</a>
+        </div>
+        <dl class="stats">
+          <div><dt>Livros</dt><dd id="stBooks">4</dd></div>
+          <div><dt>Posts</dt><dd id="stPosts">0</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="shelf" id="livros" aria-labelledby="shelfTitle">
+      <h2 class="caption big" id="shelfTitle">Livros</h2>
+      <div class="grid" id="grid"></div>
+      <p class="note">Novos livros chegando em breve.</p>
+    </section>
+  </div>
+
+  <!-- LIVRO -->
+  <div class="view" id="book"></div>
+</main>
+
+<footer class="foot">
+  <a class="logo sm" href="#" aria-label="HolyCrew, início"><img src="assets/img/logo.png" width="403" height="141" alt="HolyCrew" loading="lazy"></a>
+  <p>Histórias da Bíblia em quadrinhos e animação.</p>
+</footer>
+
+<nav class="bnav" aria-label="Navegação inferior">
+  <a href="#" data-nav="home" aria-label="Início">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Início</span>
+  </a>
+  <a href="#criacao" data-nav="book" aria-label="Ler Criação">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/></svg><span>Criação</span>
+  </a></nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
