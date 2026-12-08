@@ -87,32 +87,21 @@ main:focus { outline: none; }
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
 }
+/* topo: só a logo, centralizada; dentro de um livro aparece a seta de voltar à esquerda */
 .top-in {
+  position: relative;
   max-width: var(--wrap); margin: 0 auto;
   height: var(--top-h);
-  display: flex; align-items: center; gap: 10px;
+  display: flex; align-items: center; justify-content: center;
   padding: 0 16px;
 }
-.back, .ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; flex: none; }
-.back { display: none; margin-left: -10px; }
-.back svg { width: 26px; height: 26px; }
-.ico svg { width: 24px; height: 24px; }
-.back:hover, .ico:hover { background: var(--card); }
-.ttl { display: none; font-weight: 800; font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tnav { display: none; margin-left: auto; gap: 4px; }
-.tnav a {
-  display: inline-flex; align-items: center; gap: 6px;
-  height: 40px; padding: 0 14px; border-radius: 99px;
-  font-weight: 600; font-size: 15px; color: var(--mute);
-  transition: color .2s, background .2s;
+.back {
+  position: absolute; left: 8px; top: 50%; translate: 0 -50%;
+  width: 44px; height: 44px; display: none; place-items: center; border-radius: 50%;
 }
-.tnav a:hover { color: var(--ink); background: var(--card); }
-.tnav a.on { color: var(--ink); background: var(--card); }
-
-/* no mobile, dentro de um livro: seta + título no lugar do logo */
+.back svg { width: 26px; height: 26px; }
+.back:hover { background: var(--card); }
 body.inner .top .back { display: grid; }
-body.inner .top .logo { display: none; }
-body.inner .top .ttl { display: block; }
 
 /* ---------- views ---------- */
 .view { display: none; }
@@ -338,12 +327,7 @@ a.book:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 6px 6px 0
   :root { --top-h: 72px; }
   body { padding-bottom: 0; }
   .bnav { display: none; }
-  .tnav { display: flex; }
-  .top-in { padding: 0 32px; }
-
-  /* no desktop o logo fica sempre; a navegação do topo substitui a seta */
-  body.inner .top .back, body.inner .top .ttl { display: none; }
-  body.inner .top .logo { display: inline-flex; }
+  .back { left: 24px; }
 
   .hero {
     max-width: var(--wrap); margin: 0 auto;

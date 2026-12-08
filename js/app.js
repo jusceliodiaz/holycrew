@@ -137,7 +137,6 @@
         </div>
       </div>
     </div>`;
-    $('#ttl').textContent = b.title;
     document.title = `${b.title} · HolyCrew`;
     wire($('#book'));
   }
