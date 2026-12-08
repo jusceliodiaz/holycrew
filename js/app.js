@@ -119,15 +119,9 @@
   function renderBook(id) {
     const b = readable.find(x => x.id === id) || readable[0];
     $('#book').innerHTML = `<div class="reader">
-      <aside class="side">
-        <div class="bookhead">
-          <img src="${b.coverSm}" srcset="${b.coverSm} 400w, ${b.cover} 720w" sizes="(min-width: 960px) 280px, 64px" width="400" height="600" alt="">
-          <div><span class="caption">${b.n}</span><h2>${b.title}</h2><p>${b.sub} · ${b.posts.length} posts</p></div>
-        </div>
-        <nav class="toc" aria-label="Dias da criação">
-          ${b.posts.map(p => `<a href="#post-${p.id}" data-jump="post-${p.id}">${p.when} <small>${p.ref.replace('Gênesis ', 'Gn ')}</small></a>`).join('')}
-        </nav>
-      </aside>
+      <div class="bookhead">
+        <span class="caption">${b.n}</span><h2>${b.title}</h2><p>${b.sub} · ${b.posts.length} posts</p>
+      </div>
       <div class="feed">
         ${b.posts.map(p => postHTML({ ...p, book: b })).join('')}
         <div class="end">
@@ -224,11 +218,6 @@
         }
       });
     });
-
-    $$('[data-jump]', root).forEach(a => a.addEventListener('click', e => {
-      e.preventDefault();
-      document.getElementById(a.dataset.jump)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
-    }));
   }
 
   /* ---------- roteamento ---------- */
