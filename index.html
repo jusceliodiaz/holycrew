@@ -58,10 +58,6 @@
           <a class="btn" href="#criacao">Ler a Criação</a>
           <a class="btn ghost" href="#livros">Ver todos os livros</a>
         </div>
-        <dl class="stats">
-          <div><dt>Livros</dt><dd id="stBooks">4</dd></div>
-          <div><dt>Posts</dt><dd id="stPosts">0</dd></div>
-        </dl>
       </div>
     </section>
 
@@ -102,6 +98,15 @@
   <button class="later" type="button" data-close>Agora não</button>
 </dialog>
 
+<!-- POPUP: PÁGINA AMPLIADA -->
+<dialog class="modal lb" id="dlgImg" aria-label="Página ampliada">
+  <button class="x" type="button" data-close aria-label="Fechar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="lbImg" src="data:," alt="" width="1024" height="1536">
+  <p id="lbCap"></p>
+</dialog>
+
 <!-- POPUP: INSTALAR NO IPHONE -->
 <dialog class="modal" id="dlgInstalar" aria-labelledby="instTitle">
   <button class="x" type="button" data-close aria-label="Fechar">
@@ -120,6 +125,11 @@
     <li>Toque no menu <b>⋮</b> do navegador.</li>
     <li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>
     <li>Confirme. O ícone aparece junto dos seus apps.</li>
+  </ol>
+  <ol class="steps" id="stepsDesktop" hidden>
+    <li>No Chrome ou Edge, clique no ícone <b>Instalar</b> no fim da barra de endereço.</li>
+    <li>Ou abra o menu <b>⋮</b> e escolha <b>Instalar HolyCrew</b>.</li>
+    <li>Confirme. O HolyCrew abre em uma janela própria.</li>
   </ol>
   <button class="later" type="button" data-close>Entendi</button>
 </dialog>
