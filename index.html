@@ -23,7 +23,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
-<link rel="preload" as="image" href="assets/img/capa-800.webp" imagesrcset="assets/img/capa-480.webp 480w, assets/img/capa-800.webp 800w, assets/img/capa-1254.webp 1254w" imagesizes="(min-width: 960px) 520px, 100vw">
 <link rel="stylesheet" href="css/style.css">
 <script src="js/data.js" defer></script>
 <script src="js/app.js" defer></script>
@@ -43,28 +42,28 @@
 <main id="conteudo" tabindex="-1">
   <!-- INÍCIO -->
   <div class="view" id="home">
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="hero-art">
-        <img src="assets/img/capa-800.webp"
-             srcset="assets/img/capa-480.webp 480w, assets/img/capa-800.webp 800w, assets/img/capa-1254.webp 1254w"
-             sizes="(min-width: 960px) 520px, 100vw" width="1254" height="1254" fetchpriority="high"
-             alt="Capa HolyCrew: Moisés abrindo o mar, um rei com um leão, um guerreiro, Davi com a funda, três cruzes e o túmulo vazio">
+    <!-- perfil no estilo do Instagram: avatar, números, bio, destaques e grade de livros -->
+    <section class="prof" aria-labelledby="heroTitle">
+      <div class="prof-top">
+        <span class="ring big"><img src="assets/img/avatar-192.webp" srcset="assets/img/avatar-192.webp 192w, assets/img/avatar-384.webp 384w" sizes="(min-width: 640px) 128px, 90px" width="192" height="192" alt="" fetchpriority="high"></span>
+        <ul class="stats" id="stats"></ul>
       </div>
-      <div class="hero-copy">
-        <p class="caption">Livro 1 já disponível</p>
-        <h1 id="heroTitle">A Bíblia em quadrinhos e animação.</h1>
-        <p class="lead">Páginas ilustradas e vídeos curtos para ler como um feed: deslize, assista e curta suas cenas favoritas.</p>
-        <div class="cta">
-          <a class="btn" href="#criacao">Ler a Criação</a>
-          <a class="btn ghost" href="#livros">Ver todos os livros</a>
-        </div>
-      </div>
+      <ul class="bio">
+        <li class="or"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5zM12 6.5v13"/></svg>
+          <h1 id="heroTitle">A Bíblia em quadrinhos e animação</h1></li>
+        <li class="mg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+          <span>Cenas interativas</span></li>
+        <li class="cy" id="bioSoon" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          <span></span></li>
+        <li class="mg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg>
+          <button type="button" data-open="doar">Apoie com uma doação</button></li>
+      </ul>
+      <ul class="hl" id="highlights" aria-label="Destaques"></ul>
     </section>
 
-    <section class="shelf" id="livros" aria-labelledby="shelfTitle">
-      <h2 class="caption big" id="shelfTitle">Livros</h2>
+    <section class="shelf" id="livros" aria-label="Livros">
+      <h2 class="tabs"><span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg>Livros</span></h2>
       <div class="grid" id="grid"></div>
-      <p class="note">Novos livros chegando em breve.</p>
     </section>
   </div>
 
@@ -96,15 +95,6 @@
   </div>
   <a class="btn ghost" id="doarLink" href="#" target="_blank" rel="noopener" hidden>Doar pelo site</a>
   <button class="later" type="button" data-close>Agora não</button>
-</dialog>
-
-<!-- POPUP: PÁGINA AMPLIADA -->
-<dialog class="modal lb" id="dlgImg" aria-label="Página ampliada">
-  <button class="x" type="button" data-close aria-label="Fechar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-  </button>
-  <img id="lbImg" src="data:," alt="" width="1024" height="1536">
-  <p id="lbCap"></p>
 </dialog>
 
 <!-- POPUP: INSTALAR NO IPHONE -->

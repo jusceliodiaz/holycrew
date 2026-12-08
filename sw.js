@@ -1,6 +1,6 @@
 /* Service worker: deixa o HolyCrew instalável e abre rápido (e sem internet) depois da primeira visita.
    Ao publicar mudanças no site, aumente o número da versão para os celulares baixarem os arquivos novos. */
-const VERSION = 'holycrew-v3';
+const VERSION = 'holycrew-v7';
 const CORE = [
   './',
   'index.html',
@@ -10,8 +10,9 @@ const CORE = [
   'manifest.webmanifest',
   'assets/favicon.svg',
   'assets/img/logo.png',
-  'assets/img/capa-480.webp',
-  'assets/img/capa-800.webp',
+  'assets/img/avatar-192.webp',
+  'assets/img/avatar-384.webp',
+  'media/criacao-capa-poster.webp',
   'assets/img/criacao-capa-400.webp',
   'assets/icons/icon-192.png'
 ];

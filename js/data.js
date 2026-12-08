@@ -2,7 +2,7 @@
    - pix: sua chave PIX (e-mail, CPF/CNPJ, telefone ou chave aleatória)
    - link: opcional, link de uma página de doação (ex.: Apoia.se, PicPay, Mercado Pago). Deixe '' para esconder o botão. */
 window.HC_DOACAO = {
-  pix: 'SUA-CHAVE-PIX-AQUI',
+  pix: '1842154a-8f16-4488-bdf0-dc3702b252f5',
   nome: 'HolyCrew',
   link: ''
 };
@@ -13,6 +13,10 @@ window.HC_BOOKS = [
   {
     id: 'criacao', n: 'Livro 1', title: 'Criação', sub: 'Baseado em Gênesis 1–2',
     cover: 'assets/img/criacao-capa-720.webp', coverSm: 'assets/img/criacao-capa-400.webp',
+    // capa animada na home (card e destaque): vídeo sem som, em loop
+    reel: [
+      { v: 'media/criacao-capa.mp4', p: 'media/criacao-capa-poster.webp' }
+    ],
     posts: [
       {
         id: 'c1', when: 'Dia 1', ref: 'Gênesis 1:1–5', likes: 1284,

@@ -38,87 +38,147 @@
     toastT = setTimeout(() => toastEl.classList.remove('on'), 1800);
   };
 
-  /* ---------- estante ---------- */
+  /* ---------- início: perfil no estilo do Instagram ---------- */
+  const cards = readable.reduce((n, b) => n + b.posts.length, 0);
+  $('#stats').innerHTML = [[BOOKS.length, 'livros'], [readable.length, 'disponível'], [cards, 'cards']]
+    .map(([n, l]) => `<li><b>${n}</b><span>${l}</span></li>`).join('');
+
+  // bio: livros que ainda vão sair
+  const soon = BOOKS.filter(b => b.soon).map(b => b.title);
+  if (soon.length) {
+    const list = soon.length > 1 ? soon.slice(0, -1).join(', ') + ' e ' + soon.at(-1) : soon[0];
+    $('#bioSoon span').textContent = `${list} em breve`;
+    $('#bioSoon').hidden = false;
+  }
+
+  // destaques: um círculo por livro disponível, como os stories
+  $('#highlights').innerHTML = readable.map(b => `<li><a href="#${b.id}" aria-label="Abrir ${b.title}">
+      <span class="ring">${b.reel ? `<video class="hlv" muted playsinline loop preload="none" poster="${b.reel[0].p}" data-src="${b.reel[0].v}"></video>` : `<img src="${b.coverSm}" width="64" height="64" alt="" loading="lazy">`}</span>
+      <small>${b.title}</small></a></li>`).join('');
+
+  // grade de livros (3 colunas, como o grid de um perfil)
   $('#grid').innerHTML = BOOKS.map(b => b.soon
-    ? `<div class="book soon" role="img" aria-label="${b.n}: ${b.title}, em breve">
+    ? `<div class="cell soon" role="img" aria-label="${b.n}: ${b.title}, em breve">
          <div class="art" style="background:radial-gradient(circle at 70% 25%,${b.c[1]}aa,transparent 55%),linear-gradient(160deg,${b.c[0]},#120a1f)"></div>
-         <div class="sh"></div>
-         <span class="chip">${I.lock}</span><span class="tag">Em breve</span>
-         <div class="tx"><div class="n">${b.n}</div><h3>${b.title}</h3><p>${b.sub}</p></div>
+         <span class="ico">${I.lock}</span>
+         <div class="tx"><h3>${b.title}</h3><p>Em breve</p></div>
        </div>`
-    : `<a class="book" href="#${b.id}" aria-label="Ler ${b.n}: ${b.title}">
-         <img src="${b.coverSm}" srcset="${b.coverSm} 400w, ${b.cover} 720w" sizes="(min-width: 640px) 25vw, 50vw" width="400" height="600" alt="" loading="lazy">
-         <div class="sh"></div>
-         <span class="tag new">Novo</span><span class="chip">${I.stack}${b.posts.length}</span>
-         <div class="tx"><div class="n">${b.n}</div><h3>${b.title}</h3><p>${b.sub}</p></div>
+    : `<a class="cell" href="#${b.id}" aria-label="Abrir ${b.n}: ${b.title}">
+         ${b.reel ? '' : `<img src="${b.coverSm}" srcset="${b.coverSm} 400w, ${b.cover} 720w" sizes="(min-width: 640px) 210px, 33vw" width="400" height="600" alt="" loading="lazy">`}
+         ${b.reel ? `<div class="reel">${b.reel.map((r, i) => `<video muted playsinline preload="none" poster="${r.p}" data-src="${r.v}"${i ? '' : ' class="on"'}></video>`).join('')}</div>
+         ${b.reel.length > 1 ? `<div class="rdots">${b.reel.map((_, i) => `<i${i ? '' : ' class="on"'}></i>`).join('')}</div>` : ''}` : ''}
+         <span class="ico">${I.stack}</span>
+         <div class="tx"><h3>${b.title}</h3><p>${b.n}</p></div>
        </a>`
   ).join('');
 
-  /* ---------- livro: cena interativa + grid de páginas ---------- */
-  const u28HTML = m => `<div class="tile u28" data-src="${m.u}">
-      <button class="u28-start" type="button" aria-label="Abrir a experiência interativa ${m.t}">
-        <img src="${m.p}" alt="" decoding="async">
-        <span class="u28-cta"><span class="ic">${I.play}</span><b>${m.t}</b><small>Toque para abrir a cena interativa</small></span>
-      </button>
-      <span class="vtag">${I.play}Interativo</span>
-    </div>`;
+  // capa em carrossel: cada vídeo toca uma vez e passa para o próximo; só roda com o card visível
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $$('.cell .reel').forEach(reel => {
+    const vids = $$('video', reel), dots = $$('.rdots i', reel.parentNode);
+    let cur = 0, visible = false;
+    const load = v => { if (!v.src) { v.src = v.dataset.src; v.preload = 'auto'; } };
+    const go = i => {
+      vids[cur].classList.remove('on'); dots[cur]?.classList.remove('on');
+      cur = i % vids.length;
+      const v = vids[cur];
+      load(v); load(vids[(cur + 1) % vids.length]); // já busca o próximo
+      v.currentTime = 0;
+      v.classList.add('on'); dots[cur]?.classList.add('on');
+      if (visible) v.play().catch(() => {});
+    };
+    if (vids.length === 1) vids[0].loop = true; // um vídeo só: repete sem parar
+    else vids.forEach(v => v.addEventListener('ended', () => go(cur + 1)));
+    if (calm) { load(vids[0]); return; } // movimento reduzido: fica no primeiro quadro
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting && $('#home').classList.contains('on');
+      if (visible) { load(vids[cur]); load(vids[(cur + 1) % vids.length]); vids[cur].play().catch(() => {}); }
+      else vids[cur].pause();
+    }, { threshold: .4 }).observe(reel);
+  });
 
-  const pageHTML = (m, p) => `<button class="tile pg" type="button" data-full="${m.i}" data-cap="${p.when} · ${p.ref}" aria-label="Ampliar: ${m.a}">
-      <img src="${m.s}" srcset="${m.s} 640w, ${m.i} 1024w" sizes="(min-width: 960px) 280px, 50vw"
-        width="1024" height="1536" alt="${m.a}" loading="lazy" decoding="async">
-      <span class="caption day">${p.when}</span>
-    </button>`;
+  // destaque com vídeo: toca em loop só enquanto aparece na tela
+  $$('video.hlv').forEach(v => {
+    if (calm) { v.src = v.dataset.src; return; }
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && $('#home').classList.contains('on')) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); }
+      else v.pause();
+    }).observe(v);
+  });
 
+  /* ---------- livro: um post no estilo do Instagram com a cena interativa ---------- */
   function renderBook(id) {
     const b = readable.find(x => x.id === id) || readable[0];
-    const media = b.posts.flatMap(p => p.media.map(m => ({ m, p })));
-    const scene = media.find(x => x.m.u);
-    const pages = media.filter(x => x.m.i);
-    $('#book').innerHTML = `<div class="reader">
-      <div class="bookhead">
-        <span class="caption">${b.n}</span><h2>${b.title}</h2><p>${b.sub} · ${pages.length} páginas</p>
+    const posts = b.posts;
+    const scene = posts.flatMap(p => p.media).find(m => m.u);
+    const first = posts[0] || {};
+    const days = posts.map(p => p.when).join(' · ');
+    const liked = store.get('like_' + b.id, false);
+    $('#book').innerHTML = `<article class="post" aria-label="${b.title}, cena interativa">
+      <header class="post-head">
+        <span class="ring"><img src="assets/img/avatar-192.webp" width="36" height="36" alt=""></span>
+        <div class="who"><b>holycrew</b><small>${b.n} · ${b.title}</small></div>
+        <span class="post-tag">${I.play}2.8D</span>
+      </header>
+      <div class="stage" data-src="${scene ? scene.u : ''}">
+        ${scene ? `<button class="stage-start" type="button">
+          <img src="${scene.p}" alt="" decoding="async">
+          <span class="stage-cta"><span class="ic">${I.play}</span><b>Tocar para abrir</b><small>Arraste para o lado para passar os cards</small></span>
+        </button>` : '<p class="stage-empty">Cena interativa em breve.</p>'}
       </div>
-      <div class="gal">
-        ${scene ? u28HTML(scene.m) : ''}
-        ${pages.map(x => pageHTML(x.m, x.p)).join('')}
+      <div class="post-acts">
+        <button class="like${liked ? ' on' : ''}" type="button" aria-pressed="${liked}" aria-label="Curtir">${I.heart}</button>
+        <button class="share" type="button" aria-label="Compartilhar">${I.share}</button>
+        <button class="fs" type="button" aria-label="Tela cheia">${I.full}</button>
       </div>
-      <div class="end">
-        <span class="caption">Fim do ${b.n}</span>
-        <p>O próximo livro está chegando.</p>
-        <a class="btn" href="#">Voltar aos livros</a>
+      <div class="post-cap">
+        <p><b>holycrew</b> ${first.cap || b.sub}<span class="full">${first.full || ''}</span>${first.full ? ' <button class="more" type="button">mais</button>' : ''}</p>
+        <p class="meta">${b.sub} · ${days}</p>
+        <a class="meta link" href="#livros">Ver todos os livros</a>
       </div>
-    </div>`;
+    </article>`;
     document.title = `${b.title} · HolyCrew`;
-    wire($('#book'));
+    wire($('#book'), b);
   }
 
-  function wire(root) {
-    // experiência 2.8D: o iframe da Unity só é criado quando a pessoa toca (o build é pesado)
-    $$('.tile.u28', root).forEach(s => {
-      $('.u28-start', s).addEventListener('click', () => {
-        const f = document.createElement('iframe');
-        f.src = s.dataset.src;
-        f.title = 'Comic 2.8D, cena interativa';
-        f.allow = 'fullscreen; autoplay';
-        s.replaceChildren(f);
-        if (document.fullscreenEnabled) {
-          const fs = document.createElement('button');
-          fs.type = 'button'; fs.className = 'u28-fs'; fs.setAttribute('aria-label', 'Tela cheia'); fs.innerHTML = I.full;
-          fs.addEventListener('click', () => f.requestFullscreen().catch(() => {}));
-          s.append(fs);
-        }
-        f.focus();
-      });
+  function wire(root, b) {
+    const stage = $('.stage', root);
+    const start = $('.stage-start', root);
+    let frame = null;
+    // a cena Unity é pesada: o iframe só é criado quando a pessoa toca
+    const open = () => {
+      if (frame || !stage.dataset.src) return frame;
+      frame = document.createElement('iframe');
+      frame.src = stage.dataset.src;
+      frame.title = `${b.title}: cena interativa`;
+      frame.allow = 'fullscreen; autoplay; accelerometer; gyroscope';
+      stage.replaceChildren(frame);
+      stage.classList.add('live');
+      frame.focus();
+      return frame;
+    };
+    if (start) start.addEventListener('click', open);
+
+    const fs = $('.fs', root);
+    if (!document.fullscreenEnabled) fs.hidden = true;
+    fs.addEventListener('click', () => { const f = open(); if (f) stage.requestFullscreen().catch(() => {}); });
+
+    const like = $('.like', root);
+    like.addEventListener('click', () => {
+      const on = !like.classList.contains('on');
+      like.classList.toggle('on', on);
+      like.setAttribute('aria-pressed', on);
+      store.set('like_' + b.id, on);
     });
 
-    // páginas: tocar amplia
-    $$('.tile.pg', root).forEach(t => t.addEventListener('click', () => {
-      const img = $('#lbImg');
-      img.src = t.dataset.full;
-      img.alt = $('img', t).alt;
-      $('#lbCap').textContent = t.dataset.cap;
-      openDlg('imagem');
-    }));
+    $('.share', root).addEventListener('click', async () => {
+      const url = location.href;
+      if (navigator.share) { try { await navigator.share({ title: `${b.title} · HolyCrew`, url }); } catch { /* cancelado */ } return; }
+      try { await navigator.clipboard.writeText(url); toast('Link copiado'); } catch { toast('Copie o link na barra de endereço'); }
+    });
+
+    const more = $('.more', root);
+    if (more) more.addEventListener('click', () => more.closest('.post-cap').classList.add('open'));
   }
 
   /* ---------- roteamento ---------- */
@@ -164,7 +224,7 @@
   addEventListener('popstate', () => route());
 
   /* ---------- popups (doação e instalação) ---------- */
-  const dlg = { doar: $('#dlgDoar'), instalar: $('#dlgInstalar'), imagem: $('#dlgImg') };
+  const dlg = { doar: $('#dlgDoar'), instalar: $('#dlgInstalar') };
   const anyOpen = () => Object.values(dlg).some(d => d.open);
   const openDlg = name => {
     const d = dlg[name];
@@ -189,21 +249,7 @@
     catch { toast('Selecione a chave e copie manualmente'); }
   });
 
-  // abre sozinho no máximo uma vez a cada 3 dias: após 25 s no site ou ao terminar um livro
-  const DOAR_INTERVALO = 3 * 24 * 60 * 60 * 1000;
-  const autoDoar = () => {
-    // não interrompe quem está na cena interativa 2.8D
-    if (anyOpen() || $('.tile.u28 iframe') || Date.now() - store.get('doar_visto', 0) < DOAR_INTERVALO) return;
-    store.set('doar_visto', Date.now());
-    openDlg('doar');
-  };
-  setTimeout(autoDoar, 25000);
-  new MutationObserver(() => {
-    const end = $('#book .end');
-    if (!end || end.dataset.watch) return;
-    end.dataset.watch = 1;
-    new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(autoDoar, 800); } }).observe(end);
-  }).observe($('#book'), { childList: true });
+  // doação: só abre quando a pessoa toca em "Fazer uma doação" (popup automático desativado)
 
   // instalar como app (Android: prompt do navegador; iPhone: instruções)
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
