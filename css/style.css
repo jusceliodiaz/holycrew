@@ -297,13 +297,72 @@ a.book:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 6px 6px 0
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
 }
-.bnav a {
+.bnav a, .bnav button {
   flex: 1; height: var(--bnav-h); display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 3px;
   color: var(--mute); font-size: 11px; font-weight: 600;
 }
 .bnav a.on { color: var(--ink); }
+.bnav button { color: var(--mg); }
 .bnav svg { width: 25px; height: 25px; }
+
+.foot-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
+
+/* ---------- popups ---------- */
+.modal {
+  width: min(420px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: auto;
+  padding: 28px 22px 18px;
+  background: var(--bg-2); color: var(--ink);
+  border: 2px solid #000; border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--mg), 0 30px 80px -20px #000;
+  text-align: center;
+}
+.modal::backdrop { background: #05020bcc; backdrop-filter: blur(4px); }
+.modal[open] { animation: popin .28s var(--ease); }
+@keyframes popin { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+.modal h2 { margin: 14px 0 8px; font: 400 38px/1 var(--f-display); letter-spacing: 1px; }
+.modal p { margin: 0 0 18px; color: var(--mute); font-size: 15px; text-wrap: pretty; }
+.modal .btn { width: 100%; }
+.modal .btn.ghost { margin-top: 10px; }
+.x {
+  position: absolute; top: 8px; right: 8px; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: 50%; color: var(--mute);
+}
+.x:hover { background: var(--card); color: var(--ink); }
+.x svg { width: 20px; height: 20px; }
+.later { margin-top: 12px; min-height: 44px; padding: 0 12px; color: var(--mute); font-weight: 600; font-size: 14px; }
+.later:hover { color: var(--ink); }
+
+.pix { background: var(--bg); border: 1px dashed var(--line); border-radius: 14px; padding: 14px; }
+.pix-label { display: block; color: var(--mute); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.pix code {
+  display: block; margin: 6px 0 12px; font: 600 16px/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  word-break: break-all; color: var(--ink);
+}
+
+.app-ico { width: 72px; height: 72px; margin: 0 auto; border-radius: 18px; border: 2px solid #000; box-shadow: 4px 4px 0 var(--or); }
+.steps { text-align: left; margin: 8px 0 4px; padding-left: 22px; display: grid; gap: 10px; font-size: 15px; }
+.steps svg { width: 18px; height: 18px; vertical-align: -3px; color: var(--cy); }
+
+/* barra de instalar (celular) */
+.install {
+  position: fixed; z-index: 35; left: 10px; right: 10px;
+  bottom: calc(var(--bnav-h) + 10px + var(--safe-b));
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 6px 10px 10px;
+  background: var(--bg-2); border: 2px solid #000; border-radius: 16px;
+  box-shadow: 5px 5px 0 var(--or);
+  animation: popin .3s var(--ease);
+}
+.install img { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.install div { flex: 1; line-height: 1.25; }
+.install b { display: block; font-size: 15px; }
+.install small { color: var(--mute); font-size: 13px; }
+.install .x { position: static; flex: none; }
+.btn.sm { min-height: 40px; padding: 0 14px; font-size: 14px; box-shadow: 3px 3px 0 var(--mg); }
 
 .toast {
   position: fixed; left: 50%; bottom: calc(var(--bnav-h) + 16px + var(--safe-b)); z-index: 50;
@@ -350,6 +409,7 @@ a.book:hover { transform: translateY(-4px) rotate(-.6deg); box-shadow: 6px 6px 0
   .grid { gap: 22px; }
 
   .toast { bottom: 28px; }
+  .install { left: auto; right: 24px; bottom: 24px; width: 380px; }
 
   /* leitor: índice fixo à esquerda, feed ao centro */
   .reader {

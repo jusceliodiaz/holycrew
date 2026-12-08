@@ -274,6 +274,93 @@
   addEventListener('hashchange', () => route());
   addEventListener('popstate', () => route());
 
+  /* ---------- popups (doação e instalação) ---------- */
+  const dlg = { doar: $('#dlgDoar'), instalar: $('#dlgInstalar') };
+  const anyOpen = () => Object.values(dlg).some(d => d.open);
+  const openDlg = name => { const d = dlg[name]; if (d && !d.open) { $$('video').forEach(v => v.pause()); d.showModal(); } };
+
+  $$('[data-open]').forEach(b => b.addEventListener('click', () => openDlg(b.dataset.open)));
+  Object.values(dlg).forEach(d => {
+    $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
+    d.addEventListener('click', e => { if (e.target === d) d.close(); }); // clique fora fecha
+  });
+
+  // doação
+  const DOACAO = window.HC_DOACAO || {};
+  $('#pixKey').textContent = DOACAO.pix || '';
+  if (DOACAO.link) { const a = $('#doarLink'); a.href = DOACAO.link; a.hidden = false; }
+  $('#copyPix').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(DOACAO.pix); toast('Chave PIX copiada'); }
+    catch { toast('Selecione a chave e copie manualmente'); }
+  });
+
+  // abre sozinho no máximo uma vez a cada 3 dias: após 25 s no site ou ao terminar um livro
+  const DOAR_INTERVALO = 3 * 24 * 60 * 60 * 1000;
+  const autoDoar = () => {
+    if (anyOpen() || Date.now() - store.get('doar_visto', 0) < DOAR_INTERVALO) return;
+    store.set('doar_visto', Date.now());
+    openDlg('doar');
+  };
+  setTimeout(autoDoar, 25000);
+  new MutationObserver(() => {
+    const end = $('#book .end');
+    if (!end || end.dataset.watch) return;
+    end.dataset.watch = 1;
+    new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); setTimeout(autoDoar, 800); } }).observe(end);
+  }).observe($('#book'), { childList: true });
+
+  // instalar como app (Android: prompt do navegador; iPhone: instruções)
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const ua = navigator.userAgent;
+  const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /android/i.test(ua);
+  const bar = $('#installBar');
+  let deferred = null;
+  const INST_INTERVALO = 7 * 24 * 60 * 60 * 1000;
+  const showBar = () => {
+    if (standalone || Date.now() - store.get('inst_fechado', 0) < INST_INTERVALO) return;
+    setTimeout(() => { bar.hidden = false; }, 4000);
+  };
+
+  if (!standalone) {
+    addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferred = e;
+      $('#footInstall').hidden = false;
+      showBar();
+    });
+    if (isIOS) {
+      $('#footInstall').hidden = false;
+      $('#installBtn').textContent = 'Como instalar';
+      showBar();
+    } else if (isAndroid) {
+      $('#footInstall').hidden = false;
+      $('#stepsIos').hidden = true;
+      $('#stepsAndroid').hidden = false;
+    }
+  }
+  const install = async () => {
+    if (deferred) {
+      deferred.prompt();
+      const { outcome } = await deferred.userChoice;
+      deferred = null;
+      bar.hidden = true;
+      if (outcome === 'accepted') { $('#footInstall').hidden = true; toast('App instalado'); }
+    } else {
+      bar.hidden = true;
+      openDlg('instalar');
+    }
+  };
+  $('#installBtn').addEventListener('click', install);
+  $('#footInstall').addEventListener('click', install);
+  $('#installClose').addEventListener('click', () => { bar.hidden = true; store.set('inst_fechado', Date.now()); });
+  addEventListener('appinstalled', () => { bar.hidden = true; $('#footInstall').hidden = true; });
+
+  // service worker: só funciona em https ou localhost (não abrindo o arquivo direto)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+
   updateStats();
   route(true);
 })();

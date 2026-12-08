@@ -14,6 +14,12 @@
 <meta property="og:image" content="assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HolyCrew">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&family=Permanent+Marker&display=swap">
@@ -73,7 +79,60 @@
 <footer class="foot">
   <a class="logo sm" href="#" aria-label="HolyCrew, início"><img src="assets/img/logo.png" width="398" height="141" alt="HolyCrew" loading="lazy"></a>
   <p>Histórias da Bíblia em quadrinhos e animação.</p>
+  <div class="foot-acts">
+    <button class="btn" type="button" data-open="doar">Fazer uma doação</button>
+    <button class="btn ghost" type="button" hidden id="footInstall">Instalar o app</button>
+  </div>
 </footer>
+
+<!-- POPUP: DOAÇÃO -->
+<dialog class="modal" id="dlgDoar" aria-labelledby="doarTitle">
+  <button class="x" type="button" data-close aria-label="Fechar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <span class="caption">Apoie o HolyCrew</span>
+  <h2 id="doarTitle">Faça uma doação</h2>
+  <p>Cada livro leva semanas de ilustração e animação. Sua doação ajuda a lançar Êxodo, Davi e Ressurreição mais rápido.</p>
+  <div class="pix">
+    <span class="pix-label">Chave PIX</span>
+    <code id="pixKey"></code>
+    <button class="btn" type="button" id="copyPix">Copiar chave PIX</button>
+  </div>
+  <a class="btn ghost" id="doarLink" href="#" target="_blank" rel="noopener" hidden>Doar pelo site</a>
+  <button class="later" type="button" data-close>Agora não</button>
+</dialog>
+
+<!-- POPUP: INSTALAR NO IPHONE -->
+<dialog class="modal" id="dlgInstalar" aria-labelledby="instTitle">
+  <button class="x" type="button" data-close aria-label="Fechar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img class="app-ico" src="assets/icons/icon-192.png" width="72" height="72" alt="">
+  <h2 id="instTitle">Instale o HolyCrew</h2>
+  <ol class="steps" id="stepsIos">
+    <li>Toque em <b>Compartilhar</b>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8"/></svg>
+      na barra do Safari.</li>
+    <li>Escolha <b>Adicionar à Tela de Início</b>.</li>
+    <li>Toque em <b>Adicionar</b>. O ícone aparece junto dos seus apps.</li>
+  </ol>
+  <ol class="steps" id="stepsAndroid" hidden>
+    <li>Toque no menu <b>⋮</b> do navegador.</li>
+    <li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li>
+    <li>Confirme. O ícone aparece junto dos seus apps.</li>
+  </ol>
+  <button class="later" type="button" data-close>Entendi</button>
+</dialog>
+
+<!-- BARRA: INSTALAR APP -->
+<div class="install" id="installBar" hidden>
+  <img src="assets/icons/icon-192.png" width="40" height="40" alt="">
+  <div><b>App HolyCrew</b><small>Leia direto da tela de início</small></div>
+  <button class="btn sm" type="button" id="installBtn">Instalar</button>
+  <button class="x" type="button" id="installClose" aria-label="Fechar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+</div>
 
 <nav class="bnav" aria-label="Navegação inferior">
   <a href="#" data-nav="home" aria-label="Início">
@@ -81,7 +140,11 @@
   </a>
   <a href="#criacao" data-nav="book" aria-label="Ler Criação">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/></svg><span>Criação</span>
-  </a></nav>
+  </a>
+  <button type="button" data-open="doar" aria-label="Fazer uma doação">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.6 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 15.4 12 20 12 20z"/></svg><span>Doar</span>
+  </button>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

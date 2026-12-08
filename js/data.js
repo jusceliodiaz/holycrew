@@ -1,3 +1,12 @@
+/* Doação: troque os valores abaixo pelos seus dados reais.
+   - pix: sua chave PIX (e-mail, CPF/CNPJ, telefone ou chave aleatória)
+   - link: opcional, link de uma página de doação (ex.: Apoia.se, PicPay, Mercado Pago). Deixe '' para esconder o botão. */
+window.HC_DOACAO = {
+  pix: 'SUA-CHAVE-PIX-AQUI',
+  nome: 'HolyCrew',
+  link: ''
+};
+
 /* Conteúdo do site: livros e posts.
    Para publicar um livro novo, troque soon:true por cover/posts no mesmo formato do livro "criacao". */
 window.HC_BOOKS = [
