@@ -1,6 +1,6 @@
 /* Service worker: deixa o HolyCrew instalável e abre rápido (e sem internet) depois da primeira visita.
    Ao publicar mudanças no site, aumente o número da versão para os celulares baixarem os arquivos novos. */
-const VERSION = 'holycrew-v7';
+const VERSION = 'holycrew-v9';
 const CORE = [
   './',
   'index.html',
@@ -40,6 +40,16 @@ self.addEventListener('fetch', e => {
 
   // build da Unity (unity/...): sempre da rede, para nunca misturar arquivos de builds diferentes
   if (sameOrigin && url.pathname.includes('/unity/')) return;
+
+  // scripts de dados/app do site: tenta a rede primeiro para refletir novas builds imediatamente
+  if (sameOrigin && (url.pathname.endsWith('/js/data.js') || url.pathname.endsWith('/js/app.js'))) {
+    e.respondWith(
+      fetch(req)
+        .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
 
   // páginas: tenta a rede primeiro, cai no cache sem internet
   if (req.mode === 'navigate') {

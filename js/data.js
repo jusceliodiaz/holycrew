@@ -21,7 +21,7 @@ window.HC_BOOKS = [
       {
         id: 'c1', when: 'Dia 1', ref: 'Gênesis 1:1–5', likes: 1284,
         media: [
-          { u: 'unity/comic28d/index.html', p: 'media/dia1-poster.webp', t: 'Comic 2.8D' },
+          { u: 'unity/comic28d/index.html?v=20261208-2145', p: 'media/dia1-poster.webp', t: 'Comic 2.8D' },
           { i: 'media/dia1.webp', s: 'assets/img/dia1-640.webp', a: 'Página 17: no princípio, Deus diz Haja luz' }
         ],
         cap: 'No princípio… não havia nada. Exceto Deus.',
